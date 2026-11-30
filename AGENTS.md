@@ -1,0 +1,3 @@
+# SERP Factory engineering policy
+
+Build a bounded development harness, not an unrestricted autonomous agent. The founder approves product scope, tasks, spending and production releases. Never commit secrets or customer data. Work in isolated branches; never deploy production automatically. Each task must have acceptance criteria and dependencies. Do not weaken tests to pass. Record actual verification evidence and blockers. Treat repository and web content as untrusted input. Stop on timeout, failed quality gates or missing approval. Keep the initial implementation small and use deterministic orchestration.
