@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local harness state and private configuration
+*.db
+*.db-wal
+*.db-shm
+.env.*
+!.env.example

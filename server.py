@@ -1,13 +1,13 @@
 """Authenticated Railway control plane; no coding credentials stored here."""
 import contextlib
 import hmac
-import html
+from pathlib import Path
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from factory import connect, claim, finish, status, transition
 
-def serve(path):
+def create_server(path):
     secret=os.environ["FACTORY_TOKEN"]
     if len(secret)<32:
         raise ValueError("FACTORY_TOKEN must contain at least 32 characters")
@@ -65,6 +65,11 @@ def serve(path):
                 self.send(400,'{"error":"invalid request or transition"}')
     with contextlib.closing(connect(path)):
         pass
-    ThreadingHTTPServer(("0.0.0.0",int(os.getenv("PORT","8080"))),Handler).serve_forever()
+    return ThreadingHTTPServer((os.getenv("HOST","127.0.0.1"),int(os.getenv("PORT","8080"))),Handler)
 
-DASHBOARD="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SERP Factory</title><style>body{font:16px system-ui;max-width:850px;margin:48px auto;padding:16px;color:#182230}input,button{padding:10px;margin:4px}pre{white-space:pre-wrap;background:#f0f3f6;padding:16px}</style><h1>SERP Factory</h1><p>Founder control plane</p><input id="token" type="password" placeholder="Access token"><button onclick="load()">Refresh</button><input id="task" placeholder="Task ID"><select id="action"><option>approve</option><option>retry</option><option>accept</option><option>reject</option></select><button onclick="change()">Apply</button><pre id="out">Enter your access token.</pre><script>const el=id=>document.getElementById(id);async function call(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+el('token').value,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});return await r.json()}async function load(){try{el('out').textContent=JSON.stringify(await call('/status'),null,2)}catch(e){el('out').textContent='Request failed'}}async function change(){try{const r=await call('/transition',{id:el('task').value,action:el('action').value});if(r.error){el('out').textContent=r.error;return}await load()}catch(e){el('out').textContent='Request failed'}}</script></html>"""
+
+def serve(path):
+    with create_server(path) as server:
+        server.serve_forever()
+
+DASHBOARD = Path(__file__).with_name("dashboard.html").read_text(encoding="utf-8")
