@@ -1,0 +1,44 @@
+[
+  {
+    "id": "M01",
+    "title": "Persistent task planner and governance",
+    "deps": [],
+    "criteria": [
+      "Dependency filtering tests pass",
+      "Task state persists"
+    ]
+  },
+  {
+    "id": "M02",
+    "title": "Founder approval and audited state transitions",
+    "deps": [
+      "M01"
+    ],
+    "criteria": [
+      "Invalid transitions rejected",
+      "Approval evidence recorded"
+    ]
+  },
+  {
+    "id": "M03",
+    "title": "Isolated agent runtime adapter",
+    "deps": [
+      "M02"
+    ],
+    "criteria": [
+      "Timeout enforced",
+      "No production credentials exposed"
+    ]
+  },
+  {
+    "id": "M04",
+    "title": "Independent evaluation and PR delivery",
+    "deps": [
+      "M03"
+    ],
+    "criteria": [
+      "Failed checks block delivery",
+      "Evidence recorded"
+    ]
+  }
+]
