@@ -30,5 +30,9 @@ Review PR and CI, merge manually, then run python worker.py accept P01. Start py
 ## Local control plane
 Set FACTORY_TOKEN and FACTORY_DB (e.g. factory.db), then python factory.py serve. For a loopback test use FACTORY_URL=http://127.0.0.1:8080.
 
+The server binds to `127.0.0.1` by default. The control-plane Docker image sets
+`HOST=0.0.0.0` for Railway routing. See [setup and verified status](docs/SETUP.md)
+for local PowerShell commands and the SERP Strategists Railway configuration.
+
 ## Scope and limits
 This is a candidate, not certified production software. No automatic product planning, staging deployment, monetary metering, account rotation, or automatic merge. The starter backlog is proposed. Provider CLI compatibility and subscription eligibility must be verified on your host. The second provider must be available for independent review; if not, work blocks. Temporary clones are discarded after each attempt; persistent queue state and pushed branches survive. See docs/OPERATIONS.md for mandatory isolation and security steps.
