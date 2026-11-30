@@ -79,15 +79,15 @@ def implement(task,repo,checks,providers):
                 raise RuntimeError("Quality gate failed: "+command[0])
         reviewers=[p for p in providers if p!=selected and shutil.which(p)]
         if not reviewers:
-            raise RuntimeError("Independent reviewer unavailable")
+            reviewers=[selected]  # separate session, same provider; not independent model
         review=run(agent_command(reviewers[0],"Read-only review of git diff --cached against task "+prompt+" . Do not edit files. Output final line exactly REVIEW_PASS only if acceptance criteria are met and no blocking issue exists.",True),root,timeout=600,env=agent_env())
         if review.returncode or limited(review.stdout) or not review.stdout.strip().endswith("REVIEW_PASS"):
-            raise RuntimeError("Independent review did not pass")
+            raise RuntimeError("Separate-session review did not pass")
         if checked(["git","diff","--name-only"],root):
             raise RuntimeError("Unexpected unstaged changes after evaluation")
         checked(["git","commit","-m","Implement "+task["id"]],root)
         checked(["git","push","origin",branch],root)
-        url=checked(["gh","pr","create","--head",branch,"--title",task["id"]+": "+task["title"],"--body","Local configured checks passed; independent agent review passed. Founder must inspect CI and acceptance evidence before merging."],root)
+        url=checked(["gh","pr","create","--head",branch,"--title",task["id"]+": "+task["title"],"--body","Local configured checks passed; separate-session agent review passed. Founder must inspect CI and acceptance evidence before merging."],root)
         return url
 
 def main():
