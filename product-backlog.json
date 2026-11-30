@@ -1,0 +1,36 @@
+[
+  {
+    "id": "P01",
+    "title": "Scaffold product with deterministic website audit core",
+    "deps": [],
+    "criteria": [
+      "Implement URL validation and offline HTML title/meta extraction",
+      "Unit tests for malformed input and missing metadata",
+      "No network fetching or production secrets"
+    ]
+  },
+  {
+    "id": "P02",
+    "title": "Add bounded authorized website crawler",
+    "deps": [
+      "P01"
+    ],
+    "criteria": [
+      "SSRF protections and redirect validation",
+      "Rate limits and page limits",
+      "Offline integration tests"
+    ]
+  },
+  {
+    "id": "P03",
+    "title": "Expose audit findings in minimal dashboard",
+    "deps": [
+      "P02"
+    ],
+    "criteria": [
+      "Documented API contracts",
+      "Tenant isolation tests",
+      "Browser acceptance tests"
+    ]
+  }
+]
