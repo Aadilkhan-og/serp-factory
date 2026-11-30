@@ -1,8 +1,11 @@
 FROM node:22-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends python3 git gh ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends python3 git gh ca-certificates bubblewrap util-linux && rm -rf /var/lib/apt/lists/*
 RUN npm install -g @openai/codex @anthropic-ai/claude-code
 WORKDIR /app
 COPY worker.py product-backlog.json /app/
 ENV HOME=/worker-state
-RUN mkdir -p /worker-state
+RUN useradd -m -u 10002 coder && mkdir -p /worker-state
+COPY worker-entrypoint.sh /usr/local/bin/worker-entrypoint
+RUN chmod 755 /usr/local/bin/worker-entrypoint
+ENTRYPOINT ["/usr/local/bin/worker-entrypoint"]
 CMD ["sleep", "infinity"]
