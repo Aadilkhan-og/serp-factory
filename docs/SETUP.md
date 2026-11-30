@@ -90,8 +90,9 @@ standard-library command does so; use it as the initial QUALITY_CHECKS_JSON valu
 
 Configure trusted product-specific gates as the product grows. Before continuous
 execution, add required product CI, branch protection and a staging preview
-workflow as described in OPERATIONS.md. Both providers must be authorized and
-available for independent review; a single-provider session does not qualify.
+workflow as described in OPERATIONS.md. With Codex only, review is a separate
+read-only Codex session, advisory rather than independent. Founder review and
+acceptance of the PR remain mandatory.
 
 The worker's `once` and `run` commands publish branches and open PRs when checks
 pass. Do not start either without explicit authorization for that publication.

@@ -6,6 +6,6 @@ One task lease at a time; founder approves tasks and accepts merged work. Monthl
 
 Before enabling continuous execution: configure branch protection, mandatory CI, independent security/performance tests and a staging preview pipeline in the product repository. Use a trusted fixed quality-check command list. Do not execute untrusted repositories on the worker. Agent review is advisory and does not prove security.
 
-If a lease expires, inspect GitHub for an existing branch or PR before retrying. If provider quota is reached, fail over only to another legitimately authorized provider or wait. No same-provider account rotation. If both providers cannot perform independent review, task is blocked.
+If a lease expires, inspect GitHub for an existing branch or PR before retrying. If provider quota is reached, fail over only to another legitimately authorized provider or wait. No same-provider account rotation. With Codex only, a second read-only Codex session is advisory, not independent; founder review and acceptance remain mandatory.
 
 Backup the Railway volume regularly. Restore into a stopped single-replica service. Rotate the shared token if compromised. The token grants full control-plane access; keep it private. The dashboard is a minimal operator interface, not multi-user authentication.
