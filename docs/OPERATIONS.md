@@ -9,3 +9,9 @@ Before enabling continuous execution: configure branch protection, mandatory CI,
 If a lease expires, inspect GitHub for an existing branch or PR before retrying. If provider quota is reached, fail over only to another legitimately authorized provider or wait. No same-provider account rotation. With Codex only, a second read-only Codex session is advisory, not independent; founder review and acceptance remain mandatory.
 
 Backup the Railway volume regularly. Restore into a stopped single-replica service. Rotate the shared token if compromised. The token grants full control-plane access; keep it private. The dashboard is a minimal operator interface, not multi-user authentication.
+
+## Codex workspace-write sandbox on the worker
+
+Codex uses bubblewrap, which needs unprivileged user namespaces. Run `setpriv --reuid=10002 --regid=10002 --init-groups --no-new-privs sandbox-check` in the worker (throwaway CODEX_HOME and repo; never touches /worker-state). Expect `SANDBOX OK`.
+Measured: under a default Docker seccomp profile `unshare --user` and `bwrap` fail with "No permissions to create new namespace" (Codex reports "shell sandbox failed to start"); with namespaces permitted, workspace-write succeeds and writes outside the workspace are blocked. Never fix this by disabling the sandbox. If the check fails on Railway, move the worker to a VM/VPS where it passes.
+The entrypoint drops to UID 10002, so PID 1 is nonroot `sleep`; Railway SSH sessions are separate root shells, so test as the coder user, not as root.

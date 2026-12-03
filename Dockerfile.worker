@@ -6,6 +6,7 @@ COPY worker.py product-backlog.json /app/
 ENV HOME=/worker-state
 RUN useradd -m -u 10002 coder && mkdir -p /worker-state
 COPY worker-entrypoint.sh /usr/local/bin/worker-entrypoint
-RUN chmod 755 /usr/local/bin/worker-entrypoint
+COPY sandbox-check.sh /usr/local/bin/sandbox-check
+RUN chmod 755 /usr/local/bin/worker-entrypoint /usr/local/bin/sandbox-check
 ENTRYPOINT ["/usr/local/bin/worker-entrypoint"]
 CMD ["sleep", "infinity"]
